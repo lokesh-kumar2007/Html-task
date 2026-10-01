@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Report</title>
+</head>
+<body>
+
+    <h1>Student Report</h1>
+
+    <div id="result"></div>
+
+    <script>
+
+        const students = [
+            { name: "Rahul", marks: 85 },
+            { name: "Priya", marks: 32 },
+            { name: "Amit", marks: 67 },
+            { name: "Sneha", marks: 90 },
+            { name: "Kiran", marks: 28 }
+        ];
+
+        function studentReport(students) {
+
+            const updatedStudents = students.map(student => ({
+                ...student,
+                marks: Math.min(student.marks + 5, 100)
+            }));
+
+            const passedStudents = updatedStudents.filter(
+                student => student.marks >= 40
+            );
+
+            const totalMarks = passedStudents.reduce(
+                (sum, student) => sum + student.marks, 0
+            );
+
+            const average = totalMarks / passedStudents.length;
+
+            return { passedStudents, average };
+        }
+
+        (function () {
+
+            const report = studentReport(students);
+
+            let output = "";
+
+            report.passedStudents.forEach(student => {
+                output += "<p>" + student.name + " : " + student.marks + "</p>";
+            });
+
+            output += "<h3>Average Marks: " + report.average.toFixed(2) + "</h3>";
+
+            document.getElementById("result").innerHTML = output;
+
+            console.log("Final Report:", report);
+
+        })();
+
+    </script>
+
+</body>
+</html>
