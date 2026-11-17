@@ -1,0 +1,103 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 8</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+        li {
+            margin: 10px;
+        }
+        button {
+            margin: 5px;
+        }
+        #board {
+            display: grid;
+            grid-template-columns: repeat(8, 50px);
+            width: 400px;
+            margin: auto;
+        }
+        .box {
+            height: 50px;
+            width: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h2>To Do List</h2>
+    <input type="text" id="task" placeholder="Enter Task">
+    <button onclick="add()">Add</button>
+    <ul id="list"></ul>
+    <h2>Chessboard</h2>
+    <div id="board"></div>
+    <script>
+        function add() {
+        let task = document.getElementById("task").value;
+            if (task == "") {
+                alert("Enter a task");
+            }
+            else {
+                let li = document.createElement("li");
+                let check = document.createElement("input");
+                check.type = "checkbox";
+                let span = document.createElement("span");
+                span.innerHTML = task;
+                check.onclick = function() {
+                    span.style.textDecoration = "line-through";
+                };
+
+                let up = document.createElement("button");
+                up.innerHTML = "Up";
+                up.onclick = function() {
+                    let p = li.previousElementSibling;
+                    if (p) {
+                        li.parentNode.insertBefore(li, p);
+                    }
+                };
+                let down = document.createElement("button");
+                down.innerHTML = "Down";
+                down.onclick = function() {
+                    let n = li.nextElementSibling;
+                    if (n) {
+                        li.parentNode.insertBefore(n, li);
+                    }
+                };
+                let del = document.createElement("button");
+                del.innerHTML = "Delete";
+
+                del.onclick = function() {
+                    li.remove();
+                };
+                li.appendChild(check);
+                li.appendChild(span);
+                li.appendChild(up);
+                li.appendChild(down);
+                li.appendChild(del);
+                document.getElementById("list").appendChild(li);
+
+                document.getElementById("task").value = "";
+            }
+        }
+        // Chessboard
+
+        let board = document.getElementById("board");
+
+        for (let i = 0; i < 8; i++) {
+            for (let j = 0; j < 8; j++) {
+                let box = document.createElement("div");
+                box.className = "box";
+                if ((i + j) % 2 == 0) {
+                    box.style.backgroundColor = "white";
+                }
+                else {
+                    box.style.backgroundColor = "black";
+                }
+                board.appendChild(box);
+            }
+        }
+    </script>
+</body>
+</html>
