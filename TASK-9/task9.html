@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 9</title>
+</head>
+<body>
+    <h2>Server Data Fetching</h2>
+    <button onclick="getData()">Fetch Data</button>
+    <h3 id="result">Click the button</h3>
+    <script>
+        function getData() {
+            document.getElementById("result").innerHTML = "Loading...";
+            let promise = new Promise(function(resolve, reject) {
+                setTimeout(function() {
+                    let data = "Data received from server!";
+                    resolve(data);
+                }, 2000);
+            });
+            promise.then(function(data) {
+                document.getElementById("result").innerHTML = data;
+            }).catch(function(error) {
+                document.getElementById("result").innerHTML = error;
+            });
+        }
+    </script>
+</body>
+</html>
